@@ -4,6 +4,21 @@ Official update history and release notes for **WestBridge Roleplay** (`open.mp`
 
 ---
 
+## [v1.20.1] — 2026-12-26
+### Interactive Job Skills Preview, Live Skill Bonuses, All-Beach Fishing & Trashmaster 10-Bin Rework
+
+#### Job Skills Preview & Real Gameplay Bonuses
+- **Interactive `/skills` Preview Dialog:** Clicking any job skill in `/skills` now opens a color-coded **Lv.1–5 WestBridge Progression** preview (`Job Skill > <Job>`) along with your current level and EXP progress.
+- **Fishing Skill Bonuses (Live):** Fish weight now scales dynamically with your Fishing level (`Lv.2` +10%, `Lv.3` +20% + Boat Fish Net `/buyfishnet` & `/fishnet`, `Lv.4` +30%, `Lv.5 MAX` +45%).
+- **Lumberjack Skill Bonuses (Live):** Chainsaw cutting speed scales per level (`Lv.1` 25s → `Lv.2` 20s → `Lv.3` 17s → `Lv.4` 15s → `Lv.5 MAX` 11s) and automatically awards `+2 EXP` per tree cut.
+- **100% Synced Previews:** Mechanic, Trucker, Farmer, Breeder, Production, and Builder previews accurately reflect all live server unlocks and bonuses.
+
+#### Fishing & Trashmaster Improvements
+- **All-Beach Fishing:** Players can now `/fish` from any beach, pier, marina, bay, or coastline across San Andreas (`3.0 – 8.0 lbs` base catch). Deep-water boat fishing spots remain significantly more rewarding (`10.0 – 40.0 lbs`).
+- **Trashmaster 10-Bin Shift:** Trashmaster now counts **10 garbage bins** per shift (`1 bin = +1/10`, regardless of inner garbage capacity), empties bins back to `0/100 garbage`, prevents collecting the same empty bin twice in a row, and adjusts the default payout to `$8.00 / bin` in `/economy`.
+
+---
+
 ## [v1.20.0] — 2026-12-26
 ### Miner & Breeder Rework, Dynamic Self-Treatment, Garbage Disposal & Storage Overhaul
 
