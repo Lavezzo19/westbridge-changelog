@@ -4,6 +4,50 @@ Official update history and release notes for **WestBridge Roleplay** (`open.mp`
 
 ---
 
+## [v1.20.0] — 2026-12-26
+### Miner & Breeder Rework, Dynamic Self-Treatment, Garbage Disposal & Storage Overhaul
+
+#### Jobs, Sidejobs & Economy Rework
+- **Miner Sidejob Overhaul:**
+  - Ore node respawn cooldown increased to **1 hour** per node.
+  - Removed the 10-ore per session cap (players can mine freely while energy > 20 and ore nodes are available).
+  - New **Gacha Ore Type × Gacha Quality** payout formula (`price = quality × base_price`) powered dynamically by `/economy` (Coal, Iron, Copper, Gold, Diamond × Poor to Flawless).
+  - Miner now supplies **Hunter Quarry Component Crate Stock** (`+150` / `+200` stock, max `10,000`) for Truckers to haul to the Component Warehouse (`/buycomponent`).
+- **Breeder Job Rework:**
+  - Tiered salaries and cooldowns per skill level, fully integrated with `/economy` and `/setcooldown`:
+    - **Lv.1 (Clean The Cowshed):** `$50.00` (8m delay)
+    - **Lv.2 (Feed The Cows):** `$82.00` (10m delay)
+    - **Lv.3 (Milk The Cows):** `$117.00` (12m delay)
+    - **Lv.4 (Combo Job — All Tasks):** Combined Lv.1–3 task payouts + Combo Bonus (`$51.00`, total `$300.00`) with a longer cooldown (20m).
+- **Garbage Disposal & Trashmaster Integration:**
+  - Players can now dispose of inventory items into garbage bins (`/creategarbage`) via **`/trashitem`** (aliases: `/dispose`, `/buangsampah`) with live 3D label capacity (`XX/100 garbage`).
+  - **Trashmaster Sidejob** now prioritizes routing checkpoints to filled bins first; collecting trash (`/takebag`) resets the bin back to `0/100 garbage`.
+- **Admin & Economy Cleanup:**
+  - Removed `/setcommodity` (fully replaced by `/setstock`, now supporting `compcrate`).
+  - Updated `/economy` and `/setcooldown` menus to reflect all active jobs and sidejobs in clean English.
+
+#### Medical & Self-Treatment Update
+- **On-Duty EMS Detection:** `/treatment` now checks only for **On-Duty** Medic/Fire personnel instead of all online faction members.
+- **Dynamic Itemized Medical Billing:** Removed the fixed price from `/treatment` 3D labels and introduced dynamic itemized billing based on actual injuries (embedded bullets, light/severe bleeding, broken bones, bruises/minor wounds, illnesses, injured stabilization, and missing HP) with a confirmation bill dialog before payment.
+
+#### Storage & Trunk Overhaul
+- **Vehicle Trunk & Boat Storage Rework:**
+  - **Small Cars & Boats:** `3` slots (max `1,000` items/slot) | Boat Fish Storage: `3` slots.
+  - **Small Trucks / Pickups / Vans:** `5` slots (max `1,000` items/slot).
+  - **Large Trucks:** `7` slots (max `1,000` items/slot).
+  - **`/trunk`** (and `/v storage`) now automatically opens the physical trunk and opens the vehicle storage menu in one command.
+- **Property Storage Caps:**
+  - **House & Flat Storage:** Capped at `1,000` items per slot.
+  - **Tenant Storage:** `2` slots (max `500` items/slot) and **automatically wiped/reset** when tenancy expires or is removed.
+
+#### Bug Fixes & QoL
+- Fixed **`/gps` → Jobs** (removed invalid `None` entries, duplicate `Production` rows, and colliding IDs).
+- Fixed **Package Sorter** and **Breeder** cooldown formatting (`min:sec`) and prevented free bonus payouts when cancelling `/sorting` with 0 packages delivered.
+- Added **`/lic`** (`/licenses`) and **`/showlic`** (`/showlicenses`) command aliases.
+- Updated **`/help` → Keyboard Shortcut** with all keybinds (`N` Inventory, `Y`, `ALT`, `2`/`MMB`, `LMB+C`, `H`, `C`, `SPACE`, etc.).
+
+---
+
 ## [v1.19.0] — 2026-12-26
 ### Industrial Supply Chain, 100% Treasury-Backed Economy & Stability Update
 
