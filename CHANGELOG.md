@@ -1,6 +1,38 @@
-# WestBridge Roleplay — Changelog
+﻿# WestBridge Roleplay — Changelog
 
 Official update history and release notes for **WestBridge Roleplay** (`open.mp`).
+
+---
+
+## [v1.21.0] — 2026-12-26
+### Bowling Alley, Gas Station Restock, Food Crate, Farmer/Fishing Rework & Arms Dealer Overhaul
+
+#### New Interiors & Mini-Game
+- **4-Lane Bowling Alley Interior & Mini-Game:** Full custom 4-lane bowling interior (`Int 0`, lobby `1800.00, -1714.50, 1501.00`) with interactive 10-frame bowling (`/bowling`, `/stopbowling`), clickable PC/Android aiming controls (`<<`, `SHOOT`, `>>`, `1X–5X`), 3D aiming arrow, dynamic camera tracking, live overhead TV scoreboards, left-side 10-frame HUD scorecard, and `$25.00` lane fee routed to the State Treasury (`g_TaxVault`).
+- **Las Venturas Police Station Interior:** Added new open.mp-safe custom police interior with updated `LAS VENTURAS POLICE STATION` signage.
+
+#### Economy, Trucking & Gas Station Supply Chain
+- **Separate Gas Station Stock & Linked Pumps (`/editpump linkid`):** Each Gas Station now maintains its own fuel tank (**max 5,000L**). Admins can link multiple dispensers at the same station via `/editpump [id] linkid [group_id]` so they share one tank and one Trucker delivery point.
+- **Fuel Depot Warehouse & Trucker Gas Station Restock (Lv.5):**
+  - **Oilman** (`/selloil`) now supplies `+250L` per batch into the **Fuel Depot Warehouse** (`247.85, 1371.51, 10.58`, max `10,000L`, manageable via `/setstock fueldepot`).
+  - **Trucker Lv.5** (`Linerunner / Tanker / Roadtrain`) can accept **Gas Station Restock** missions in `/missions` for any station below `50%` stock (`< 2,500L`), automatically attach **Petrol Trailer (584)** via `/loadfuel` (`2,500L`), and deliver via `/unloadfuel` (salary configurable in `/economy` → `Gas Station Restock`).
+- **4 New Non-Fuel Freight Hauling Routes:** Replaced legacy Oil/Gas Hauling routes with 4 pure freight routes (`Ocean Docks To Blueberry Depot`, `Easter Basin To Los Santos Port`, `Foster Valley To Montgomery Hub`, `LV Freight To Bayside Terminal`) using Box Freight Trailer `591`.
+- **New Food Crate Supply Chain:** Farmer (`/sellplant`, `/unloadplant`, `/sellforage`) and Breeder now supply **Food Crate** pickup stock (`-408.39, -1426.39, 26.02`), which Truckers haul to `(2215.34, -2269.98, 13.55)` (`10 crates = +100 Food Stock`, configurable via `/economy` → `Trucker Crates (4 Types)` & `/setstock foodcrate`).
+- **Production Global Stock:** `/createproduct` for all 3 categories (`Food & Beverage`, `Apparel & General`, `Hardware & Tech`) now pulls raw materials directly from global `/commodities` stock for balanced production.
+- **Skill-Gated `/missions` & Streamlined `/gps`:** `/missions` now displays all Trucker tiers (Lv.1–5) with locked tiers highlighted in red, adds a **Trucker Crate** submenu (`Component`, `Materials`, `Food`, `Fish`), and simplifies `/gps` → `My Mission` for Truckers to `Trucker Missions (/missions)` and `Trucker Cargo Warehouse`.
+- **Vending Machines in `/properties`:** Player-owned Vending Machines now appear in `/properties` (`/myproperties`, `/mp`) with stock and waypoint support.
+- **Vehicle Insurance 2-Hour Wait + Paid Instant Claim:** Insurance wait time increased to **2 hours** (free claim when ready), with a new **Instant Claim** express option scaled by vehicle class (`$500`–`$1,500`, 100% routed to State Treasury).
+
+#### Farmer, Fishing & Arms Dealer Overhaul
+- **Farmer Rework:** Added **Potato** and **Basil** (`Potato Seeds` / `Basil Seeds` in `/buyseeds`, `/plant`, `/harvest`, `/sellplant`, `/storeplant`, `/dboard` plant board). Updated Lv.1–5 progression (`Lv.1 Cucumber $0.85 / 5`, `Lv.2 Pumpkin & Eggplant $0.95 / 7`, `Lv.3 Tomato & Mushroom $1.05 / 9`, `Lv.4 Potato & Marijuana $1.15 / 11`, `Lv.5 Basil & Coca $1.25 / 15`). Removed public Marijuana Field; illegal plants are now **Farmer-only inside Private Farms**.
+- **Fishing Rework:** Fishing Rod durability set to **15 uses** (up to **5 rods** carried), added **20% junk/trash catch chance**, random early rod break on heavy bites (`4% / 8% / 12%`), and tighter/faster minigame bars on **Medium** and **High** fishing spots.
+- **Arms Dealer Overhaul:**
+  - Added **Arms Dealer Skills (Lv.1–5)** with live unlocks (`Lv.1 Colt + Normal Ammo`, `Lv.2 SLC`, `Lv.3 MP5 + Surplus`, `Lv.4 Shotgun`, `Lv.5 DE + Hollow Point`).
+  - Added **`/createschematic`** desk (`329.57, 1119.95, 1083.89`) and red-tagged **`Schematic`** item required for weapon crafting.
+  - Added **Hollow Point Ammo (`1.12x DMG`)** between Normal (`1.0x`) and Surplus (`1.25x`).
+  - Upgraded **`/bmconfig`** so all Blackmarket crafting (`/creategun`, `/createammo`, `/createschematic`, `/buyvest`) supports `Materials + Component + Cash` (plus `Schematic` for guns).
+- **Weapons Integrated into `/items`:** Retired standalone `/weapons`; player weapons now appear directly inside `/items` in red (e.g., `Desert Eagle 500ammo [Surp]`) with a full **Weapon Information** & **Show Serial** dialog.
+- **Admin & Stability Improvements:** Added ammo type selection submenu to `/givewep`, restricted `/setjob1` & `/setjob2` to active jobs only, and fixed the dynamic object editor auto-cancel bug (streamer eviction protection, priority boost, AFK skip, and reduced `EDIT_RESPONSE_UPDATE` disk I/O).
 
 ---
 
@@ -106,3 +138,4 @@ Official update history and release notes for **WestBridge Roleplay** (`open.mp`
 - Dynamic Family Safe (`/createfamilysafe`, `/familysafe`, `Y` key), reworked `/fmenu`, `/famonline`, `/famlist`.
 - VIP automatic Discord Booster (1x/2x: 2x faster paycheck, +10%/+25% salary bonus) & custom Global OOC tag (`/settag`).
 - West Coin Store (`/westcoin`), Anti-Property Purge (+7/+14/+30 days), Vehicle Upgrade Lv.1-3, & AFK 10-minute auto-detection.
+
