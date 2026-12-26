@@ -5,10 +5,9 @@ Official update history and release notes for **WestBridge Roleplay** (`open.mp`
 ---
 
 ## [v1.21.0] — 2026-12-26
-### Bowling Alley, Gas Station Restock, Food Crate, Farmer/Fishing Rework & Arms Dealer Overhaul
+### Gas Station Restock, Food Crate, Farmer/Fishing Rework & Arms Dealer Overhaul
 
-#### New Interiors & Mini-Game
-- **4-Lane Bowling Alley Interior & Mini-Game:** Full custom 4-lane bowling interior (`Int 0`, lobby `1800.00, -1714.50, 1501.00`) with interactive 10-frame bowling (`/bowling`, `/stopbowling`), clickable PC/Android aiming controls (`<<`, `SHOOT`, `>>`, `1X–5X`), 3D aiming arrow, dynamic camera tracking, live overhead TV scoreboards, left-side 10-frame HUD scorecard, and `$25.00` lane fee routed to the State Treasury (`g_TaxVault`).
+#### New Interior
 - **Las Venturas Police Station Interior:** Added new open.mp-safe custom police interior with updated `LAS VENTURAS POLICE STATION` signage.
 
 #### Economy, Trucking & Gas Station Supply Chain
