@@ -4,6 +4,29 @@ Official update history and release notes for **WestBridge Roleplay** (`open.mp`
 
 ---
 
+## [v1.21.1] — 2026-12-26
+### Gas Station Auto-Linking, Crate Rebalancing, Weapons/Mechanic Fixes & Performance Audit
+
+#### Economy, Trucking & Gas Stations
+- **Auto-Link Gas Stations (`/autolinkpumps`):** Admins can now automatically cluster all nearby gas pumps (35m radius) into unified Gas Stations sharing a single **5,000L** tank and single Trucker delivery point.
+- **Station-Wide `/unloadfuel`:** Expanded delivery check to **25m** from any linked dispenser in the target station so Roadtrain + Petrol Trailer (`584`) can unload comfortably without getting stuck.
+- **`/commodities` Fuel Sync:** The `Fuel` row in `/commodities` now displays live **Fuel Depot Warehouse** stock (`max 10,000L`), and cleaned up the Fuel Depot 3D label.
+- **Rebalanced Crate Supply Ratios:**
+  - **Farmer:** `1,000g` = `10 Food Crates` → Trucker Unload = `+5 Food Stock`
+  - **Fishing:** `250 lbs` = `10 Fish Crates` → Trucker Unload = `+5 Food Stock`
+  - **Miner:** `10 Ores` = `10 Component Crates` → Trucker Unload = `+100 Component`
+- **Component Capacity Increased:** Raised max `Component` inventory & `/buycomponent` limit from `250` to **`1,000`**.
+
+#### Weapons, Mechanic & Quality-of-Life Fixes
+- **Custom `/createammo` Input Dialog:** Selecting an ammo type (`Normal`, `Surplus`, `Hollow Point`) now opens an input dialog to craft any custom ammo amount (`1` to max weapon capacity) using live `/bmconfig` rates.
+- **Full Ammo Type HUD Names:** Ammo HUD TextDraw now displays full names (`Normal`, `Surplus`, `Hollow Point`, `Armor Piercing`, `Rubber`) instead of abbreviations.
+- **Direct Weapon Serial Card in `/items`:** Clicking any weapon in `/items` now directly opens the **Weapon Serial Card** with `Show` and `Close` buttons.
+- **Mechanic `/service` & `/repairtires` Fix:** Blocked repeated tire repairs on undamaged vehicles (`tires == 0`) and required the engine to be off; `/service` now displays `No Damage` when tires are intact.
+- **Baggage & Trucker Menu Fixes:** Fixed Baggage sidejob vehicles disappearing on completion/cancel and fixed the **Back** button inside Trucker Crate dialogs returning to `/gps` instead of `Trucker Crate`.
+- **Performance & Safety Audit:** Implemented 30s dirty-flag SQL flush for Gas Pumps & Crate stocks, optimized Fishing minigame TextDraws (`PlayerTextDrawSetPos`, 130ms tick, 25s auto-timeout, death cleanup), switched startup `market_economy` table creation to async `mysql_tquery`, increased `Trucker_AutoRequestCheck` to 15s, and added full Petrol Trailer & Crate cleanup on disconnect/death/vehicle destruction.
+
+---
+
 ## [v1.21.0] — 2026-12-26
 ### Gas Station Restock, Food Crate, Farmer/Fishing Rework & Arms Dealer Overhaul
 
